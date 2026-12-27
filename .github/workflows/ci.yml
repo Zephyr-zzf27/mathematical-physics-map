@@ -1,0 +1,26 @@
+name: Verify MathNote & Build Web Atlas
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install scientific dependencies
+        run: pip install numpy scipy pillow
+      - name: Run theorem verification tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify docs artifacts exist
+        run: |
+          test -f docs/index.html
+          test -f docs/data.js
+          test -f docs/.nojekyll
+          test -f assets/figures/01-complex-domain-coloring.svg

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you reference this knowledge graph or mathematical physics bridge, please cite it as below."
+title: "MathNote: Complex Analysis & Nuclear Mathematical Physics Interactive Atlas"
+authors:
+  - family-names: "Zhang"
+    given-names: "Zefeng"
+    alias: "Zephyr-zzf27"
+    email: "3526575431@qq.com"
+    affiliation: "College of Nuclear Science and Technology, Harbin Engineering University"
+version: "2.0.0"
+date-released: "2026-12-26"
+url: "https://github.com/Zephyr-zzf27/mathnote"
+license: "MIT"

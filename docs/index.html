@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mathematical Methods of Physics · Zefeng Zhang</title>
+  <meta name="description" content="Complex analysis and mathematical physics knowledge graph (44 nodes, 249 edges) by Zefeng Zhang." />
+  <link rel="stylesheet" href="./vendor/katex.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="home-link" href="https://zephyr-zzf27.github.io/">Zefeng Zhang</a>
+      <span class="sep">/</span>
+      <span class="repo-title" data-i18n="title">复变函数与数理方程</span>
+      <span class="badge" id="stat-pill">44 Nodes</span>
+    </div>
+    <nav class="tabs" id="main-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="dag" data-i18n="tab_dag">依赖图谱</button>
+      <button class="tab-btn" data-tab="domain" data-i18n="tab_domain">复变域着色</button>
+      <button class="tab-btn" data-tab="laplace" data-i18n="tab_laplace">s-平面与传递函数</button>
+      <button class="tab-btn" data-tab="reader" data-i18n="tab_reader">笔记与图集</button>
+    </nav>
+    <div class="topbar-right">
+      <button class="ctrl-btn" id="lang-toggle" type="button">EN</button>
+      <button class="ctrl-btn icon-only" id="theme-toggle" type="button" title="Toggle Theme">◐</button>
+      <a class="ctrl-btn" href="https://github.com/Zephyr-zzf27/mathnote" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- TAB 1: Knowledge DAG -->
+    <section class="panel active" id="panel-dag">
+      <div class="dag-layout">
+        <div class="dag-stage">
+          <div class="stage-toolbar">
+            <div class="filter-pills" id="dag-filters">
+              <button class="pill active" data-filter="all" data-i18n="f_all">全部 (44)</button>
+              <button class="pill" data-filter="complex" data-i18n="f_complex">复变八章 (28)</button>
+              <button class="pill" data-filter="thread" data-i18n="f_thread">主线与复习 (6)</button>
+              <button class="pill" data-filter="nuclear" data-i18n="f_nuclear">核物理数理方程 (10)</button>
+            </div>
+            <div class="legend">
+              <span class="lg"><i style="background:#123B5D"></i><span data-i18n="lg_complex">复变函数</span></span>
+              <span class="lg"><i style="background:#5B4B8A"></i><span data-i18n="lg_thread">主线</span></span>
+              <span class="lg"><i style="background:#9A3412"></i><span data-i18n="lg_nuclear">核工程数理</span></span>
+            </div>
+          </div>
+          <canvas id="dag-canvas"></canvas>
+        </div>
+        <aside class="dag-drawer" id="dag-drawer">
+          <div class="drawer-header">
+            <div>
+              <span class="drawer-cat" id="drawer-cat"></span>
+              <h2 id="drawer-title"></h2>
+            </div>
+            <button class="ctrl-btn" id="open-full-reader" data-i18n="open_reader">全文</button>
+          </div>
+          <div class="drawer-links" id="drawer-links"></div>
+          <div class="drawer-body markdown-body" id="drawer-body"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: Complex Domain Coloring -->
+    <section class="panel" id="panel-domain">
+      <div class="lab-grid">
+        <aside class="lab-controls">
+          <h2 data-i18n="dc_heading">复变函数域着色</h2>
+          <div class="control-group">
+            <label data-i18n="dc_preset">函数</label>
+            <div class="preset-grid" id="dc-presets">
+              <button class="preset-btn active" data-fn="rational">Rational (N=4, P=2)</button>
+              <button class="preset-btn" data-fn="essential">exp(a/z)</button>
+              <button class="preset-btn" data-fn="joukowsky">z + a²/z</button>
+              <button class="preset-btn" data-fn="sinz">sin(a·z)</button>
+              <button class="preset-btn" data-fn="mobius">(z-a)/(1-āz)</button>
+              <button class="preset-btn" data-fn="reactor">G₀(s) Reactor</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label><span>Re(a)</span> <strong id="dc-a-val">1.00</strong></label>
+            <input type="range" id="dc-a" min="-2.2" max="2.2" step="0.05" value="1.00" />
+          </div>
+          <div class="control-group">
+            <label><span>Im(a)</span> <strong id="dc-b-val">0.00</strong></label>
+            <input type="range" id="dc-b" min="-2.2" max="2.2" step="0.05" value="0.00" />
+          </div>
+          <div class="control-group">
+            <label><span data-i18n="dc_zoom">半径 R</span> <strong id="dc-zoom-val">3.0</strong></label>
+            <input type="range" id="dc-zoom" min="0.8" max="6.0" step="0.1" value="3.0" />
+          </div>
+          <div class="control-group toggle-row">
+            <label><input type="checkbox" id="dc-contours" checked /> <span data-i18n="dc_contours">等模线与等相线</span></label>
+          </div>
+          <div class="telemetry-card">
+            <div class="tel-row"><span>z</span><code id="probe-z">0.00 + 0.00i</code></div>
+            <div class="tel-row"><span>f(z)</span><code id="probe-fz">—</code></div>
+            <div class="tel-row"><span>|f(z)|</span><code id="probe-mag">—</code></div>
+            <div class="tel-row"><span>arg f(z)</span><code id="probe-arg">—</code></div>
+          </div>
+          <div class="formula-box" id="dc-formula-box"></div>
+        </aside>
+        <div class="lab-canvas-wrap">
+          <canvas id="dc-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Laplace s-Plane -->
+    <section class="panel" id="panel-laplace">
+      <div class="laplace-grid">
+        <aside class="lab-controls">
+          <h2 data-i18n="lp_heading">拉普拉斯 s-平面</h2>
+          <div class="control-group">
+            <label data-i18n="lp_preset">极点配置</label>
+            <div class="preset-grid" id="lp-presets">
+              <button class="preset-btn active" data-mode="underdamped">欠阻尼共轭</button>
+              <button class="preset-btn" data-mode="critical">临界阻尼</button>
+              <button class="preset-btn" data-mode="reactor_sub">亚临界 (ρ&lt;0)</button>
+              <button class="preset-btn" data-mode="reactor_sup">缓发超临界 (ρ&gt;0)</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label><span>σ = Re(s)</span> <strong id="lp-sigma-val">-0.60</strong></label>
+            <input type="range" id="lp-sigma" min="-3.0" max="0.6" step="0.05" value="-0.60" />
+          </div>
+          <div class="control-group">
+            <label><span>ω_d = Im(s)</span> <strong id="lp-omega-val">2.40</strong></label>
+            <input type="range" id="lp-omega" min="0.0" max="6.0" step="0.05" value="2.40" />
+          </div>
+          <div class="telemetry-card">
+            <div class="tel-row"><span data-i18n="lp_status">稳定性</span><strong id="lp-status-badge" class="status-ok">LHP Stable</strong></div>
+            <div class="tel-row"><span>ω_n (rad/s)</span><code id="lp-wn">—</code></div>
+            <div class="tel-row"><span>ζ</span><code id="lp-zeta">—</code></div>
+            <div class="tel-row"><span>T (s)</span><code id="lp-period">—</code></div>
+          </div>
+        </aside>
+        <div class="laplace-canvases">
+          <div class="canvas-card">
+            <div class="card-head" data-i18n="lp_splane">复 s-平面极点 (可拖动 ×)</div>
+            <canvas id="splane-canvas"></canvas>
+          </div>
+          <div class="canvas-card">
+            <div class="card-head" data-i18n="lp_time">时域响应 y(t) = ℒ⁻¹[H(s)]</div>
+            <canvas id="time-canvas"></canvas>
+          </div>
+          <div class="canvas-card wide">
+            <div class="card-head" data-i18n="lp_bode">幅频响应 |H(iω)| 与 ²³⁵U 零功率反应堆传递函数 G₀(iω)</div>
+            <canvas id="bode-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Full Reader & Figures -->
+    <section class="panel" id="panel-reader">
+      <div class="reader-layout">
+        <aside class="reader-sidebar">
+          <div class="search-box">
+            <input type="search" id="note-search" placeholder="筛选节点..." />
+          </div>
+          <div class="sidebar-list" id="sidebar-list"></div>
+        </aside>
+        <article class="reader-content">
+          <div class="reader-meta" id="reader-meta"></div>
+          <div class="markdown-body" id="reader-body"></div>
+          <section class="figures-section">
+            <h2 data-i18n="fig_gallery">矢量图集 (NumPy / SciPy)</h2>
+            <div class="fig-grid" id="fig-grid"></div>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="./vendor/katex.min.js"></script>
+  <script src="./vendor/auto-render.min.js"></script>
+  <script src="./vendor/marked.umd.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
