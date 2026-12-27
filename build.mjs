@@ -206,9 +206,26 @@ const payload = {
     figures: figures.length,
   },
   figures,
+  figCaptions: {},
   notes,
   edges,
 };
+
+// Merge English academic companion notes & metadata (preserving authentic Chinese originals)
+const enPath = path.join(ROOT, 'scripts', 'en_companion.json');
+if (fs.existsSync(enPath)) {
+  const enData = JSON.parse(fs.readFileSync(enPath, 'utf8'));
+  const catEnMap = enData.categories || {};
+  const noteEnMap = enData.notes || {};
+  payload.figCaptions = enData.figures || {};
+  for (const n of payload.notes) {
+    const en = noteEnMap[n.id] || {};
+    n.categoryEn = catEnMap[n.category] || n.category;
+    n.titleEn = en.titleEn || n.title;
+    n.shortEn = en.shortEn || n.titleEn;
+    n.markdownEn = en.markdownEn || n.markdown;
+  }
+}
 
 fs.writeFileSync(
   path.join(DOCS, 'data.js'),

@@ -7,9 +7,11 @@
     (n.aliases || []).forEach(a => aliasMap.set(a, n.id));
   });
 
-  let lang = 'zh';
+  const _urlLang = new URLSearchParams(window.location.search).get('lang');
+  let lang = (_urlLang === 'en' || _urlLang === 'zh') ? _urlLang : (localStorage.getItem('mpm_lang') || 'zh');
   const I18N = {
     zh: {
+      author: '张泽峰',
       title: '复变函数与数理方程',
       tab_dag: '依赖图谱',
       tab_domain: '复变域着色',
@@ -25,17 +27,29 @@
       open_reader: '全文',
       dc_heading: '复变函数域着色',
       dc_preset: '函数',
+      dc_fn_rational: '有理函数 (N=4, P=2)',
+      dc_fn_essential: '本性奇点 exp(a/z)',
+      dc_fn_joukowsky: '茹科夫斯基 z+a²/z',
+      dc_fn_sinz: '复正弦 sin(a·z)',
+      dc_fn_mobius: '莫比乌斯变换',
+      dc_fn_reactor: '反应堆 G₀(s)',
       dc_zoom: '半径 R',
       dc_contours: '等模线与等相线',
       lp_heading: '拉普拉斯 s-平面',
       lp_preset: '极点配置',
+      lp_m_underdamped: '欠阻尼共轭',
+      lp_m_critical: '临界阻尼',
+      lp_m_sub: '亚临界 (ρ < 0)',
+      lp_m_sup: '缓发超临界 (ρ > 0)',
       lp_status: '稳定性',
       lp_splane: '复 s-平面极点 (可拖动 ×)',
       lp_time: '时域响应 y(t) = ℒ⁻¹[H(s)]',
       lp_bode: '幅频响应 |H(iω)| 与 ²³⁵U 零功率反应堆传递函数 G₀(iω)',
-      fig_gallery: '矢量图集 (NumPy / SciPy)'
+      fig_gallery: '矢量图集 (NumPy / SciPy)',
+      search_ph: '筛选 44 个概念节点...'
     },
     en: {
+      author: 'Zefeng Zhang',
       title: 'Complex Analysis & Nuclear PDEs',
       tab_dag: 'Dependency DAG',
       tab_domain: 'Domain Coloring',
@@ -51,27 +65,73 @@
       open_reader: 'Full',
       dc_heading: 'Domain Coloring',
       dc_preset: 'Function',
+      dc_fn_rational: 'Rational (N=4, P=2)',
+      dc_fn_essential: 'Essential exp(a/z)',
+      dc_fn_joukowsky: 'Joukowsky z+a²/z',
+      dc_fn_sinz: 'sin(a·z)',
+      dc_fn_mobius: 'Möbius (z-a)/(1-āz)',
+      dc_fn_reactor: 'G₀(s) Reactor',
       dc_zoom: 'Radius R',
       dc_contours: 'Modulus & Phase Contours',
       lp_heading: 'Laplace s-Plane',
       lp_preset: 'Poles',
+      lp_m_underdamped: 'Underdamped',
+      lp_m_critical: 'Critical Damping',
+      lp_m_sub: 'Subcritical (ρ < 0)',
+      lp_m_sup: 'Delayed Supercritical (ρ > 0)',
       lp_status: 'Stability',
       lp_splane: 'Complex s-Plane (Drag ×)',
       lp_time: 'Time Response y(t) = ℒ⁻¹[H(s)]',
       lp_bode: 'Magnitude |H(iω)| & ²³⁵U Zero-Power Reactor G₀(iω)',
-      fig_gallery: 'Vector Figures (NumPy / SciPy)'
+      fig_gallery: 'Vector Figures (NumPy / SciPy)',
+      search_ph: 'Filter 44 concept nodes...'
     }
   };
 
+  function nodeTitle(n) { return (lang === 'en' && n.titleEn) ? n.titleEn : n.title; }
+  function nodeShort(n) {
+    if (lang === 'en') { const s = n.shortEn || n.titleEn || n.id; return s.length > 17 ? s.slice(0, 16) + '…' : s; }
+    return n.id.length > 10 ? n.id.slice(0, 10) + '…' : n.id;
+  }
+  function nodeCat(n) { return (lang === 'en' && n.categoryEn) ? n.categoryEn : n.category; }
+  function nodeMd(n) { return (lang === 'en' && n.markdownEn) ? n.markdownEn : n.markdown; }
+
+  function renderFigures() {
+    const figGrid = document.getElementById('fig-grid');
+    if (!figGrid) return;
+    figGrid.innerHTML = '';
+    (DATA.figures || []).forEach(f => {
+      const capObj = (DATA.figCaptions && DATA.figCaptions[f]) || {};
+      const cap = (lang === 'en' ? capObj.en : capObj.zh) || f;
+      const fig = document.createElement('figure'); fig.className = 'fig-card';
+      fig.innerHTML = `<img src="./figures/${f}" alt="${cap}" loading="lazy" /><figcaption>${cap}</figcaption>`;
+      figGrid.appendChild(fig);
+    });
+  }
+
   function applyI18n() {
+    try { localStorage.setItem('mpm_lang', lang); } catch {}
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.getAttribute('data-i18n');
       if (I18N[lang][k]) el.textContent = I18N[lang][k];
     });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const k = el.getAttribute('data-i18n-placeholder');
+      if (I18N[lang][k]) el.setAttribute('placeholder', I18N[lang][k]);
+    });
+    const homeEl = document.getElementById('home-link');
+    if (homeEl) homeEl.href = `https://zephyr-zzf27.github.io/?lang=${lang}`;
+    document.getElementById('stat-pill').textContent = lang === 'zh'
+      ? `${DATA.stats.totalNotes} 节点 · ${DATA.stats.totalEdges} 依赖边`
+      : `${DATA.stats.totalNotes} Nodes · ${DATA.stats.totalEdges} Edges`;
     document.getElementById('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    renderFigures();
+    buildSidebar(document.getElementById('note-search')?.value || '');
+    if (typeof selectNote === 'function' && selectedId) selectNote(selectedId);
+    if (activeTab === 'laplace') drawLaplace();
   }
 
-  document.getElementById('stat-pill').textContent = `${DATA.stats.totalNotes} Nodes · ${DATA.stats.totalEdges} Edges`;
   document.getElementById('lang-toggle').addEventListener('click', () => {
     lang = lang === 'zh' ? 'en' : 'zh';
     applyI18n();
@@ -101,7 +161,8 @@
     safe = safe.replace(/\$([^\$\n]+?)\$/g, m => `@@MATHINLINE_${mathStore.push(m) - 1}@@`);
     safe = safe.replace(/\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|([^\]]+))?\]\]/g, (_, target, alias) => {
       const id = aliasMap.get(target.trim());
-      const label = (alias || target).trim();
+      const linked = id ? notesById.get(id) : null;
+      const label = (alias || (linked ? nodeTitle(linked) : target)).trim();
       return id ? `<a class="wikilink" data-note-id="${id}">${label}</a>` : `<span class="wikilink">${label}</span>`;
     });
 
@@ -113,11 +174,11 @@
       const txt = bq.innerHTML;
       if (txt.includes('[!warning]')) {
         bq.classList.add('callout-warning');
-        bq.innerHTML = txt.replace(/\[!warning\]\s*/, '<strong>注 · </strong>');
+        bq.innerHTML = txt.replace(/\[!warning\]\s*/, lang === 'en' ? '<strong>Note · </strong>' : '<strong>注 · </strong>');
       } else if (txt.includes('[!essence]')) {
-        bq.innerHTML = txt.replace(/\[!essence\]\s*/, '<strong>本质 · </strong>');
+        bq.innerHTML = txt.replace(/\[!essence\]\s*/, lang === 'en' ? '<strong>Essence · </strong>' : '<strong>本质 · </strong>');
       } else if (txt.includes('[!link]')) {
-        bq.innerHTML = txt.replace(/\[!link\]\s*/, '<strong>连线 · </strong>');
+        bq.innerHTML = txt.replace(/\[!link\]\s*/, lang === 'en' ? '<strong>Bridge · </strong>' : '<strong>连线 · </strong>');
       }
     });
 
@@ -271,8 +332,8 @@
       dagCtx.strokeStyle = col;
       dagCtx.stroke();
 
-      const shortLbl = n.id.length > 10 ? n.id.slice(0, 10) + '…' : n.id;
-      dagCtx.font = `${isSel || isHov ? '700 12px' : '500 11px'} "Microsoft YaHei", Inter, sans-serif`;
+      const shortLbl = nodeShort(n);
+      dagCtx.font = `${isSel || isHov ? '700 11.5px' : '500 10.5px'} Inter, "Microsoft YaHei", sans-serif`;
       dagCtx.textAlign = 'center';
       dagCtx.fillStyle = isSel || isHov ? (isDark ? '#FFFFFF' : '#16181D') : (isRel ? col : (isDark ? '#A3ABB8' : '#4B5563'));
       dagCtx.fillText(shortLbl, p.x, p.y + rad + 15);
@@ -332,27 +393,30 @@
     const n = notesById.get(id);
     if (!n) return;
     selectedId = id;
-    document.getElementById('drawer-cat').textContent = n.category;
-    document.getElementById('drawer-title').textContent = n.title;
+    document.getElementById('drawer-cat').textContent = nodeCat(n);
+    document.getElementById('drawer-title').textContent = nodeTitle(n);
     const linksEl = document.getElementById('drawer-links');
     const pre = DATA.edges.filter(e => e.target === id).map(e => e.source);
     const post = DATA.edges.filter(e => e.source === id).map(e => e.target);
     linksEl.innerHTML = '';
     pre.slice(0, 6).forEach(pid => {
+      const pn = notesById.get(pid);
       const b = document.createElement('button');
-      b.className = 'link-chip pre'; b.textContent = `← ${pid}`; b.onclick = () => selectNote(pid);
+      b.className = 'link-chip pre'; b.textContent = `← ${pn ? nodeShort(pn) : pid}`; b.onclick = () => selectNote(pid);
       linksEl.appendChild(b);
     });
     post.slice(0, 6).forEach(cid => {
+      const cn = notesById.get(cid);
       const b = document.createElement('button');
-      b.className = 'link-chip'; b.textContent = `→ ${cid}`; b.onclick = () => selectNote(cid);
+      b.className = 'link-chip'; b.textContent = `→ ${cn ? nodeShort(cn) : cid}`; b.onclick = () => selectNote(cid);
       linksEl.appendChild(b);
     });
-    renderMarkdownInto(document.getElementById('drawer-body'), n.markdown);
+    const md = nodeMd(n);
+    renderMarkdownInto(document.getElementById('drawer-body'), md);
 
     document.getElementById('reader-meta').innerHTML =
-      `<span class="meta-tag">${n.category}</span>` + (n.tags || []).map(t => `<span class="meta-tag">#${t}</span>`).join('');
-    renderMarkdownInto(document.getElementById('reader-body'), n.markdown);
+      `<span class="meta-tag">${nodeCat(n)}</span>` + (lang === 'zh' ? (n.tags || []).map(t => `<span class="meta-tag">#${t}</span>`).join('') : '');
+    renderMarkdownInto(document.getElementById('reader-body'), md);
     document.querySelectorAll('.note-item').forEach(el => el.classList.toggle('active', el.dataset.noteId === id));
     drawDAG();
   }
@@ -491,9 +555,9 @@
     document.getElementById('lp-zeta').textContent = zeta.toFixed(3);
     document.getElementById('lp-period').textContent = lpOmega > 0.05 ? (2 * Math.PI / lpOmega).toFixed(2) : '∞';
     const badge = document.getElementById('lp-status-badge');
-    if (lpSigma < -0.02) { badge.textContent = 'LHP Stable'; badge.className = 'status-ok'; }
-    else if (Math.abs(lpSigma) <= 0.02) { badge.textContent = 'Marginal'; badge.className = 'status-warn'; }
-    else { badge.textContent = 'RHP Unstable'; badge.className = 'status-bad'; }
+    if (lpSigma < -0.02) { badge.textContent = lang === 'zh' ? '左半平面稳定' : 'LHP Stable'; badge.className = 'status-ok'; }
+    else if (Math.abs(lpSigma) <= 0.02) { badge.textContent = lang === 'zh' ? '临界稳定' : 'Marginal'; badge.className = 'status-warn'; }
+    else { badge.textContent = lang === 'zh' ? '右半平面失稳' : 'RHP Unstable'; badge.className = 'status-bad'; }
 
     const sp = setupCanvas(spCanvas);
     sp.ctx.clearRect(0, 0, sp.w, sp.h);
@@ -537,8 +601,8 @@
     tm.ctx.beginPath(); ysStep.forEach((v, i) => i === 0 ? tm.ctx.moveTo(tx(i), ty(v)) : tm.ctx.lineTo(tx(i), ty(v))); tm.ctx.stroke();
     tm.ctx.strokeStyle = secondary; tm.ctx.lineWidth = 1.6;
     tm.ctx.beginPath(); ysImp.forEach((v, i) => i === 0 ? tm.ctx.moveTo(tx(i), ty(v)) : tm.ctx.lineTo(tx(i), ty(v))); tm.ctx.stroke();
-    tm.ctx.fillStyle = primary; tm.ctx.font = '10.5px JetBrains Mono, monospace'; tm.ctx.fillText('— Step', 42, 16);
-    tm.ctx.fillStyle = secondary; tm.ctx.fillText('— Impulse', 110, 16);
+    tm.ctx.fillStyle = primary; tm.ctx.font = '10.5px JetBrains Mono, monospace'; tm.ctx.fillText(lang === 'zh' ? '— 阶跃响应' : '— Step', 42, 16);
+    tm.ctx.fillStyle = secondary; tm.ctx.fillText(lang === 'zh' ? '— 冲激响应' : '— Impulse', 118, 16);
 
     const bd = setupCanvas(bdCanvas);
     bd.ctx.clearRect(0, 0, bd.w, bd.h);
@@ -558,7 +622,7 @@
     bd.ctx.beginPath(); rxPts.forEach((v, i) => i === 0 ? bd.ctx.moveTo(bx(i), by(v)) : bd.ctx.lineTo(bx(i), by(v))); bd.ctx.stroke();
     bd.ctx.setLineDash([]);
     bd.ctx.fillStyle = primary; bd.ctx.font = '10.5px JetBrains Mono, monospace'; bd.ctx.fillText('— |H(iω)| (dB)', 52, 16);
-    bd.ctx.fillStyle = secondary; bd.ctx.fillText('-- ²³⁵U G₀(iω) (norm. 1/β)', 185, 16);
+    bd.ctx.fillStyle = secondary; bd.ctx.fillText(lang === 'zh' ? '-- ²³⁵U G₀(iω) (1/β 归一化)' : '-- ²³⁵U G₀(iω) (norm. 1/β)', 185, 16);
   }
 
   function updatePole(e) {
@@ -593,9 +657,10 @@
     list.innerHTML = '';
     const q = query.trim().toLowerCase(), byCat = new Map();
     DATA.notes.forEach(n => {
-      if (q && !(n.title.toLowerCase().includes(q) || n.id.toLowerCase().includes(q) || n.markdown.toLowerCase().includes(q))) return;
-      if (!byCat.has(n.category)) byCat.set(n.category, []);
-      byCat.get(n.category).push(n);
+      if (q && !(n.title.toLowerCase().includes(q) || n.id.toLowerCase().includes(q) || (n.titleEn || '').toLowerCase().includes(q) || n.markdown.toLowerCase().includes(q) || (n.markdownEn || '').toLowerCase().includes(q))) return;
+      const cat = nodeCat(n);
+      if (!byCat.has(cat)) byCat.set(cat, []);
+      byCat.get(cat).push(n);
     });
     byCat.forEach((items, cat) => {
       const h = document.createElement('div'); h.className = 'cat-heading'; h.textContent = `${cat} (${items.length})`;
@@ -603,20 +668,14 @@
       items.forEach(n => {
         const b = document.createElement('button');
         b.className = 'note-item' + (n.id === selectedId ? ' active' : '');
-        b.dataset.noteId = n.id; b.textContent = n.id; b.onclick = () => selectNote(n.id);
+        b.dataset.noteId = n.id; b.textContent = nodeTitle(n); b.onclick = () => selectNote(n.id);
         list.appendChild(b);
       });
     });
   }
   document.getElementById('note-search').addEventListener('input', e => buildSidebar(e.target.value));
-  const figGrid = document.getElementById('fig-grid');
-  (DATA.figures || []).forEach(f => {
-    const fig = document.createElement('figure'); fig.className = 'fig-card';
-    fig.innerHTML = `<img src="./figures/${f}" alt="${f}" loading="lazy" /><figcaption>${f}</figcaption>`;
-    figGrid.appendChild(fig);
-  });
 
-  applyI18n(); buildSidebar(); resizeDAG(); selectNote(selectedId);
+  resizeDAG(); applyI18n();
   window.addEventListener('resize', () => {
     if (activeTab === 'dag') { resizeDAG(); drawDAG(); }
     if (activeTab === 'domain') renderDomainColoring();

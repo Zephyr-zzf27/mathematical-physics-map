@@ -11,10 +11,10 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <a class="home-link" href="https://zephyr-zzf27.github.io/">Zefeng Zhang</a>
+      <a class="home-link" id="home-link" href="https://zephyr-zzf27.github.io/" data-i18n="author">张泽峰</a>
       <span class="sep">/</span>
       <span class="repo-title" data-i18n="title">复变函数与数理方程</span>
-      <span class="badge" id="stat-pill">44 Nodes</span>
+      <span class="badge" id="stat-pill">44 节点 · 249 依赖边</span>
     </div>
     <nav class="tabs" id="main-tabs" role="tablist">
       <button class="tab-btn active" data-tab="dag" data-i18n="tab_dag">依赖图谱</button>
@@ -71,12 +71,12 @@
           <div class="control-group">
             <label data-i18n="dc_preset">函数</label>
             <div class="preset-grid" id="dc-presets">
-              <button class="preset-btn active" data-fn="rational">Rational (N=4, P=2)</button>
-              <button class="preset-btn" data-fn="essential">exp(a/z)</button>
-              <button class="preset-btn" data-fn="joukowsky">z + a²/z</button>
-              <button class="preset-btn" data-fn="sinz">sin(a·z)</button>
-              <button class="preset-btn" data-fn="mobius">(z-a)/(1-āz)</button>
-              <button class="preset-btn" data-fn="reactor">G₀(s) Reactor</button>
+              <button class="preset-btn active" data-fn="rational" data-i18n="dc_fn_rational">有理函数 (N=4, P=2)</button>
+              <button class="preset-btn" data-fn="essential" data-i18n="dc_fn_essential">本性奇点 exp(a/z)</button>
+              <button class="preset-btn" data-fn="joukowsky" data-i18n="dc_fn_joukowsky">茹科夫斯基 z+a²/z</button>
+              <button class="preset-btn" data-fn="sinz" data-i18n="dc_fn_sinz">复正弦 sin(a·z)</button>
+              <button class="preset-btn" data-fn="mobius" data-i18n="dc_fn_mobius">莫比乌斯变换</button>
+              <button class="preset-btn" data-fn="reactor" data-i18n="dc_fn_reactor">反应堆 G₀(s)</button>
             </div>
           </div>
           <div class="control-group">
@@ -116,10 +116,10 @@
           <div class="control-group">
             <label data-i18n="lp_preset">极点配置</label>
             <div class="preset-grid" id="lp-presets">
-              <button class="preset-btn active" data-mode="underdamped">欠阻尼共轭</button>
-              <button class="preset-btn" data-mode="critical">临界阻尼</button>
-              <button class="preset-btn" data-mode="reactor_sub">亚临界 (ρ&lt;0)</button>
-              <button class="preset-btn" data-mode="reactor_sup">缓发超临界 (ρ&gt;0)</button>
+              <button class="preset-btn active" data-mode="underdamped" data-i18n="lp_m_underdamped">欠阻尼共轭</button>
+              <button class="preset-btn" data-mode="critical" data-i18n="lp_m_critical">临界阻尼</button>
+              <button class="preset-btn" data-mode="reactor_sub" data-i18n="lp_m_sub">亚临界 (ρ&lt;0)</button>
+              <button class="preset-btn" data-mode="reactor_sup" data-i18n="lp_m_sup">缓发超临界 (ρ&gt;0)</button>
             </div>
           </div>
           <div class="control-group">
@@ -159,7 +159,7 @@
       <div class="reader-layout">
         <aside class="reader-sidebar">
           <div class="search-box">
-            <input type="search" id="note-search" placeholder="筛选节点..." />
+            <input type="search" id="note-search" data-i18n-placeholder="search_ph" placeholder="筛选节点..." />
           </div>
           <div class="sidebar-list" id="sidebar-list"></div>
         </aside>

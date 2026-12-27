@@ -1,0 +1,263 @@
+{
+  "categories": {
+    "Ch.1 复数与复平面": "Ch.1 Complex Numbers & Plane",
+    "Ch.2 解析函数": "Ch.2 Analytic Functions",
+    "Ch.3 复积分": "Ch.3 Complex Integration",
+    "Ch.4 级数与奇点": "Ch.4 Series & Singularities",
+    "Ch.5 留数与拓扑": "Ch.5 Residues & Topology",
+    "Ch.6 共形映射": "Ch.6 Conformal Mapping",
+    "Ch.7 傅里叶变换": "Ch.7 Fourier Analysis",
+    "Ch.8 拉普拉斯变换": "Ch.8 Laplace Transform",
+    "跨章思想主线": "Cross-Chapter Threads",
+    "复习与错题": "Review & Error Log",
+    "核工程数理方程": "Nuclear Engineering PDEs"
+  },
+  "figures": {
+    "01-complex-domain-coloring.svg": {
+      "zh": "图 1 · 复变函数域着色：零点、极点与本性奇点的辐角绕数可视化",
+      "en": "Fig. 1 · Complex Domain Coloring: Phase Winding Around Zeros, Poles & Essential Singularities"
+    },
+    "02-cauchy-contour-and-residues.svg": {
+      "zh": "图 2 · 柯西闭路积分与半圆围道留数求实积分路径",
+      "en": "Fig. 2 · Cauchy Contour Deformation & Semicircular Indentation for Real Integrals"
+    },
+    "03-bessel-cylindrical-core.svg": {
+      "zh": "图 3 · 第一类/第二类贝塞尔函数与有限圆柱裸堆径向中子通量分布",
+      "en": "Fig. 3 · Bessel Functions J₀(r), K₀(r) & Finite Cylindrical Core Radial Flux Profile"
+    },
+    "04-legendre-scattering-lobes.svg": {
+      "zh": "图 4 · 勒让德多项式 P_ℓ(μ) 与高能中子各向异性弹性散射角分布瓣图",
+      "en": "Fig. 4 · Legendre Polynomials P_ℓ(μ) & Anisotropic Neutron Elastic Scattering Lobes"
+    },
+    "05-reactor-transfer-bode-nyquist.svg": {
+      "zh": "图 5 · ²³⁵U 六组缓发中子零功率反应堆传递函数 G₀(iω) 伯德图与 s-平面极点",
+      "en": "Fig. 5 · ²³⁵U 6-Group Zero-Power Reactor Transfer Function G₀(iω) Bode Plot & s-Plane Poles"
+    },
+    "06-knowledge-dag-overview.svg": {
+      "zh": "图 6 · 复变函数与核工程数理方法 44 节点 / 249 条逻辑依赖有向图总览",
+      "en": "Fig. 6 · 44-Node / 249-Edge Directed Dependency Graph: Complex Analysis to Nuclear PDEs"
+    }
+  },
+  "notes": {
+    "复数与复平面": {
+      "titleEn": "Complex Numbers & the Complex Plane",
+      "shortEn": "Complex Plane",
+      "markdownEn": "# Complex Numbers & the Complex Plane\n\n## Core Formulation\nEvery complex number $z = x + iy = r e^{i\\theta}$ unifies algebraic closure with 2D Euclidean rotation-dilation geometry. Multiplication by $w = \\rho e^{i\\varphi}$ scales moduli ($|zw| = |z||w|$) and adds arguments ($\\arg(zw) = \\arg z + \\arg w \\pmod{2\\pi}$).\n\n$$z = x + iy = r(\\cos\\theta + i\\sin\\theta) = r e^{i\\theta}, \\qquad z^n = r^n e^{in\\theta}, \\qquad z^{1/n} = r^{1/n}\\exp\\!\\left(i\\frac{\\theta + 2k\\pi}{n}\\right).$$\n\n## Geometric & Topological Structure\n- **Triangle inequality**: $||z_1| - |z_2|| \\le |z_1 + z_2| \\le |z_1| + |z_2|$, foundational for all contour integral bounds ($ML$-lemma).\n- **Riemann sphere** $\\widehat{\\mathbb{C}} = \\mathbb{C} \\cup \\{\\infty\\}$: stereographic projection compactifies the plane so $\\infty$ becomes a single point, preparing for [[分式线性变换|Möbius Transformations]] and [[孤立奇点与零点|Singularities at Infinity]].\n\n> [!essence] Essence\n> Complex arithmetic turns 2D orthogonal similarity transforms into an algebraic field — making phase rotation and amplitude scaling a single scalar operation.\n\n## Dependencies\n- Downstream: [[复平面区域与复变函数]], [[初等复函数]], [[复导数与解析函数]]."
+    },
+    "复平面区域与复变函数": {
+      "titleEn": "Domains & Functions of a Complex Variable",
+      "shortEn": "Domains & Maps",
+      "markdownEn": "# Domains & Functions of a Complex Variable\n\n## Topological Preliminaries\nA **domain** $D \\subset \\mathbb{C}$ is an open, path-connected set. A domain is **simply connected** if every closed Jordan curve inside $D$ encloses only points of $D$ (no holes); otherwise it is **multiply connected**, where path deformation must account for residues enclosed by holes.\n\n## Complex Mapping Decomposition\nA complex function $w = f(z)$ is equivalent to a coupled real vector field:\n$$f(x + iy) = u(x, y) + i\\,v(x, y), \\qquad (x, y) \\mapsto (u, v).$$\nLimits and continuity require path-independence along **every** direction $z \\to z_0$ in $\\mathbb{R}^2$, far stricter than one-dimensional real limits.\n\n> [!essence] Essence\n> Domain connectivity controls global integration ([[柯西积分定理|Cauchy's Theorem]]), while 2D limit uniformity imposes the rigidity of complex differentiability.\n\n## Dependencies\n- Prerequisite: [[复数与复平面]]\n- Downstream: [[初等复函数]], [[复导数与解析函数]], [[共形映射]]."
+    },
+    "初等复函数": {
+      "titleEn": "Elementary Complex Functions & Branch Cuts",
+      "shortEn": "Elementary Fns",
+      "markdownEn": "# Elementary Complex Functions & Branch Cuts\n\n## Analytic Continuation of Elementary Functions\nThe complex exponential $e^z = e^x(\\cos y + i\\sin y)$ is entire, non-vanishing, and $2\\pi i$-periodic, unifying trigonometric and hyperbolic functions:\n$$\\cos z = \\frac{e^{iz} + e^{-iz}}{2}, \\qquad \\sin z = \\frac{e^{iz} - e^{-iz}}{2i}, \\qquad \\cosh z = \\cos(iz).$$\nUnlike on $\\mathbb{R}$, $\\sin z$ and $\\cos z$ are **unbounded** in $\\mathbb{C}$ (consistent with Liouville's theorem).\n\n## Multi-Valuedness & Riemann Surfaces\nInverting $e^z$ yields the multi-valued complex logarithm:\n$$\\operatorname{Ln} z = \\ln|z| + i(\\arg z + 2k\\pi), \\qquad z^\\alpha = e^{\\alpha\\operatorname{Ln} z}.$$\nEncircling the **branch point** $z = 0$ shifts $\\operatorname{Ln} z$ by $+2\\pi i$. Cutting the plane along a **branch cut** (typically the negative real axis) isolates single-valued analytic branches.\n\n> [!essence] Essence\n> The $+2\\pi i$ jump of $\\operatorname{Ln} z$ around the origin is the exact topological origin of $\\oint dz/z = 2\\pi i$ and the entire [[留数与留数定理|Residue Calculus]]."
+    },
+    "复导数与解析函数": {
+      "titleEn": "Complex Derivative & Analyticity",
+      "shortEn": "Analyticity",
+      "markdownEn": "# Complex Derivative & Analyticity\n\n## Definition\n$f$ is **complex differentiable** at $z_0$ if\n$$f'(z_0) = \\lim_{\\Delta z \\to 0} \\frac{f(z_0 + \\Delta z) - f(z_0)}{\\Delta z}$$\nexists independently of the direction of $\\Delta z \\in \\mathbb{C}$. $f$ is **analytic (holomorphic)** on a domain $D$ if it is complex differentiable at every point of $D$.\n\n## Geometric Meaning: Local Rotation-Dilation\nLocally $f(z_0 + \\Delta z) \\approx f(z_0) + f'(z_0)\\Delta z$: whenever $f'(z_0) \\ne 0$, the differential acts as pure scaling by $|f'(z_0)|$ plus rotation by $\\arg f'(z_0)$ — preserving angles and orientation ([[共形映射|Conformal Mapping]]).\n\n> [!essence] Essence\n> Differentiability at a single point is weak (e.g., $|z|^2$ at $0$), whereas differentiability on an open neighborhood triggers infinite smoothness and power-series rigidity ([[主线01 解析性的四重刻画|Thread 01]])."
+    },
+    "柯西-黎曼方程与调和函数": {
+      "titleEn": "Cauchy-Riemann Equations & Harmonic Functions",
+      "shortEn": "Cauchy-Riemann",
+      "markdownEn": "# Cauchy-Riemann Equations & Harmonic Functions\n\n## Necessity & Sufficiency\nFor $f(x+iy) = u(x,y) + i v(x,y)$ with real-differentiable components, complex differentiability holds if and only if the **Cauchy-Riemann equations** are satisfied:\n$$\\frac{\\partial u}{\\partial x} = \\frac{\\partial v}{\\partial y}, \\qquad \\frac{\\partial u}{\\partial y} = -\\frac{\\partial v}{\\partial x} \\quad\\Longleftrightarrow\\quad \\frac{\\partial f}{\\partial \\bar{z}} = 0.$$\n\n## Conjugate Harmonic Potentials\nDifferentiating once more immediately decouples $u$ and $v$ into **Laplace's equation**:\n$$\\nabla^2 u = u_{xx} + u_{yy} = 0, \\qquad \\nabla^2 v = v_{xx} + v_{yy} = 0, \\qquad \\nabla u \\cdot \\nabla v = 0.$$\nLevel curves $u = \\text{const}$ (isotherms / equipotentials) and $v = \\text{const}$ (heat-flux / streamlines) form orthogonal families — directly solving 2D steady conduction in [[复变共形映射与堆芯导热边值|Core Conduction BVP]]."
+    },
+    "复积分": {
+      "titleEn": "Complex Contour Integration",
+      "shortEn": "Contour Integrals",
+      "markdownEn": "# Complex Contour Integration\n\n## Definition & Parametrization\nAlong a piecewise smooth oriented contour $C: z(t),\\ t \\in [a,b]$,\n$$\\int_C f(z)\\,dz = \\int_a^b f(z(t))\\,z'(t)\\,dt = \\int_C (u\\,dx - v\\,dy) + i\\int_C (v\\,dx + u\\,dy).$$\n\n## Fundamental Estimation Lemma ($ML$-Inequality)\n$$\\left|\\int_C f(z)\\,dz\\right| \\le \\int_C |f(z)|\\,|dz| \\le M \\cdot L, \\qquad M = \\sup_{z\\in C}|f(z)|,\\ L = \\operatorname{length}(C).$$\nThe $ML$-lemma and Jordan's lemma govern the vanishing of large-arc contributions in [[留数在实积分中的应用|Real Contour Integrals]] and [[拉普拉斯逆变换|Bromwich Inversion]]."
+    },
+    "柯西积分定理": {
+      "titleEn": "Cauchy's Integral Theorem",
+      "shortEn": "Cauchy Theorem",
+      "markdownEn": "# Cauchy's Integral Theorem\n\n## Theorem (Cauchy-Goursat)\nIf $f$ is analytic in a simply connected domain $D$, then for every closed contour $C \\subset D$:\n$$\\oint_C f(z)\\,dz = 0.$$\n\n## Homotopy & Multi-Connected Deformation\nIn a multiply connected domain bounded externally by $C$ and internally by holes $C_1, \\dots, C_m$ (all counterclockwise):\n$$\\oint_C f(z)\\,dz = \\sum_{k=1}^{m} \\oint_{C_k} f(z)\\,dz.$$\nContours can be continuously deformed across analytic regions without changing the integral — directly yielding [[柯西积分公式与高阶导数|Cauchy's Integral Formula]] and [[留数与留数定理|Residue Theorem]].\n\n![Cauchy Contour & Residues](./figures/02-cauchy-contour-and-residues.svg)"
+    },
+    "柯西积分公式与高阶导数": {
+      "titleEn": "Cauchy's Integral Formula & Higher Derivatives",
+      "shortEn": "Cauchy Formula",
+      "markdownEn": "# Cauchy's Integral Formula & Higher Derivatives\n\n## Boundary-to-Interior Reconstruction\nIf $f$ is analytic inside and on a positively oriented simple closed curve $C$, then for any interior point $z_0$:\n$$f(z_0) = \\frac{1}{2\\pi i}\\oint_C \\frac{f(\\zeta)}{\\zeta - z_0}\\,d\\zeta, \\qquad f^{(n)}(z_0) = \\frac{n!}{2\\pi i}\\oint_C \\frac{f(\\zeta)}{(\\zeta - z_0)^{n+1}}\\,d\\zeta.$$\n\n## Consequences\n1. **Infinite differentiability**: once complex-differentiable implies $C^\\infty$ and locally analytic.\n2. **Mean-value property**: $f(z_0) = \\frac{1}{2\\pi}\\int_0^{2\\pi} f(z_0 + re^{i\\theta})\\,d\\theta$.\n3. **Cauchy's estimates**: $|f^{(n)}(z_0)| \\le \\frac{n!\\,M}{R^n}$, from which Liouville's theorem follows immediately."
+    },
+    "最大模原理与代数基本定理": {
+      "titleEn": "Maximum Modulus Principle & Fundamental Theorem of Algebra",
+      "shortEn": "Max Modulus",
+      "markdownEn": "# Maximum Modulus Principle & Fundamental Theorem of Algebra\n\n## Liouville's Theorem & Algebra\n- **Liouville's Theorem**: Any bounded entire function is constant (since $|f'(z_0)| \\le M/R \\to 0$ as $R \\to \\infty$).\n- **Fundamental Theorem of Algebra**: If a non-constant polynomial $P(z)$ had no complex roots, $1/P(z)$ would be bounded and entire — a contradiction.\n\n## Maximum Modulus Principle\nA non-constant analytic function $f$ on a bounded domain $D$ cannot attain an interior local maximum of $|f(z)|$; extrema occur strictly on $\\partial D$. The same holds for harmonic temperature fields $T(x,y)$ in source-free steady heat conduction ([[主线03 调和性与均值|Thread 03]])."
+    },
+    "幂级数": {
+      "titleEn": "Complex Power Series & Radius of Convergence",
+      "shortEn": "Power Series",
+      "markdownEn": "# Complex Power Series & Radius of Convergence\n\n## Abel's Theorem & Disk of Convergence\nA power series $\\sum_{n=0}^\\infty a_n (z - z_0)^n$ converges absolutely inside an open disk $|z - z_0| < R$, uniformly on every compact subdisk $|z - z_0| \\le r < R$, and diverges outside $|z - z_0| > R$, where the Cauchy-Hadamard radius is:\n$$\\frac{1}{R} = \\limsup_{n\\to\\infty} |a_n|^{1/n}.$$\nInside $|z - z_0| < R$, term-by-term differentiation and integration are strictly valid — foundational for Frobenius solutions of Bessel's equation ([[贝塞尔函数与柱形堆芯通量|Bessel Core Flux]])."
+    },
+    "泰勒级数": {
+      "titleEn": "Taylor Series & Analytic Uniqueness",
+      "shortEn": "Taylor Series",
+      "markdownEn": "# Taylor Series & Analytic Uniqueness\n\n## Complex Taylor Theorem\nIf $f$ is analytic in $|z - z_0| < R$, it admits a unique convergent Taylor expansion throughout the **entire** disk up to the nearest singularity:\n$$f(z) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(z_0)}{n!}(z - z_0)^n.$$\n\n## Why Real $1/(1+x^2)$ Stops at $|x| = 1$\nIn $\\mathbb{R}$, $1/(1+x^2)$ is infinitely smooth everywhere, yet its Maclaurin series diverges at $|x|=1$ because complex poles sit at $z = \\pm i$ on the circle $|z| = 1$. Complex singularities govern real convergence radii ([[主线02 局部决定全局的刚性|Thread 02]])."
+    },
+    "洛朗级数": {
+      "titleEn": "Laurent Series in Annular Domains",
+      "shortEn": "Laurent Series",
+      "markdownEn": "# Laurent Series in Annular Domains\n\n## Annular Expansion\nIf $f$ is analytic in the annulus $r < |z - z_0| < R$, then $f$ uniquely decomposes into an analytic (non-negative power) part and a **principal (negative power) part**:\n$$f(z) = \\sum_{n=-\\infty}^{\\infty} c_n (z - z_0)^n, \\qquad c_n = \\frac{1}{2\\pi i}\\oint_C \\frac{f(\\zeta)}{(\\zeta - z_0)^{n+1}}\\,d\\zeta.$$\n\n> [!essence] Essence\n> Expanding on $|z-z_0| = \\rho$ shows that Laurent coefficients are literally the **Fourier coefficients** of $f(z_0 + \\rho e^{i\\theta})$, and $c_{-1}$ is the unique coefficient that survives contour integration ([[留数与留数定理|Residue Theorem]])."
+    },
+    "孤立奇点与零点": {
+      "titleEn": "Isolated Singularities & Zeros",
+      "shortEn": "Singularities",
+      "markdownEn": "# Isolated Singularities & Zeros\n\n## Classification via Laurent Principal Part\n| Singularity Type | Principal Part $\\sum_{n<0} c_n (z-z_0)^n$ | Limit as $z \\to z_0$ |\n| :--- | :--- | :--- |\n| **Removable** | Identically $0$ | Finite limit exists |\n| **Pole of order $m$** | Finite, terminates at $c_{-m} \\ne 0$ | $|f(z)| \\to \\infty$ |\n| **Essential** | Infinitely many non-zero terms | Casorati-Weierstrass: image dense in $\\mathbb{C}$ |\n\n## Zeros & Reciprocity\nZeros of a non-zero analytic function are isolated; $z_0$ is an $m$-th order zero of $f$ iff it is an $m$-th order pole of $1/f$. See the Domain Coloring lab for visual phase-winding signatures of zeros, poles, and $\\exp(a/z)$.\n\n![Complex Domain Coloring](./figures/01-complex-domain-coloring.svg)"
+    },
+    "留数与留数定理": {
+      "titleEn": "Residues & Cauchy's Residue Theorem",
+      "shortEn": "Residue Theorem",
+      "markdownEn": "# Residues & Cauchy's Residue Theorem\n\n## Core Theorem\nFor $f$ analytic inside and on a positively oriented simple closed curve $C$ except at isolated singularities $z_1, \\dots, z_m$ inside $C$:\n$$\\oint_C f(z)\\,dz = 2\\pi i \\sum_{k=1}^{m} \\operatorname{Res}[f, z_k], \\qquad \\operatorname{Res}[f, z_k] = c_{-1}^{(k)}.$$\nFor an $m$-th order pole:\n$$\\operatorname{Res}[f, z_0] = \\frac{1}{(m-1)!}\\lim_{z\\to z_0}\\frac{d^{m-1}}{dz^{m-1}}\\big[(z - z_0)^m f(z)\\big].$$\n\n## Why Only $c_{-1}$ Survives\nEvery $(z-z_0)^n$ with $n \\ne -1$ has a single-valued antiderivative $(z-z_0)^{n+1}/(n+1)$ whose closed integral vanishes; only $(z-z_0)^{-1}$ integrates to $\\operatorname{Ln}(z-z_0)$ with a $+2\\pi i$ branch jump.\n\n> [!essence] Essence\n> The residue theorem converts global contour integration into local algebraic extraction — powering [[留数在实积分中的应用|Real Integrals]], [[拉普拉斯逆变换|Laplace Inversion]], and [[格林函数与点源扩散核|Diffusion Green's Functions]]."
+    },
+    "留数在实积分中的应用": {
+      "titleEn": "Evaluating Real Integrals via Residues",
+      "shortEn": "Real Integrals",
+      "markdownEn": "# Evaluating Real Integrals via Residues\n\n## Three Canonical Classes\n1. **Rational trigonometric**: $\\int_0^{2\\pi} R(\\cos\\theta, \\sin\\theta)\\,d\\theta$ via $z = e^{i\\theta}$ on the unit circle $|z| = 1$.\n2. **Improper rational**: $\\int_{-\\infty}^{\\infty} \\frac{P(x)}{Q(x)}\\,dx = 2\\pi i \\sum_{\\operatorname{Im} z_k > 0} \\operatorname{Res}[P/Q, z_k]$ when $\\deg Q \\ge \\deg P + 2$.\n3. **Fourier-type integrals** (Jordan's Lemma): for $k > 0$ and $f(z) \\to 0$ on the upper semicircle,\n$$\\int_{-\\infty}^{\\infty} f(x) e^{ikx}\\,dx = 2\\pi i \\sum_{\\operatorname{Im} z_k > 0} \\operatorname{Res}\\!\\left[f(z)e^{ikz}, z_k\\right] + \\pi i \\sum_{x_j \\in \\mathbb{R}} \\operatorname{Res}\\!\\left[f(z)e^{ikz}, x_j\\right].$$\nDirectly yields the 3D Yukawa neutron diffusion kernel $e^{-r/L}/(4\\pi D r)$ in [[格林函数与点源扩散核|Point-Source Green's Function]]."
+    },
+    "辐角原理与鲁歇定理": {
+      "titleEn": "Argument Principle, Rouché's Theorem & Nyquist Criterion",
+      "shortEn": "Argument Principle",
+      "markdownEn": "# Argument Principle, Rouché's Theorem & Nyquist Criterion\n\n## Argument Principle\nFor meromorphic $f$ with no zeros or poles on $C$, the logarithmic derivative turns zeros ($+1$) and poles ($-1$) into simple poles whose residues equal their multiplicities:\n$$N - P = \\frac{1}{2\\pi i}\\oint_C \\frac{f'(z)}{f(z)}\\,dz = \\frac{1}{2\\pi}\\Delta_C \\arg f(z).$$\n\n## Rouché's Theorem & Reactor Stability\nIf $|g(z)| < |f(z)|$ on $C$, then $f$ and $f + g$ share the exact same number of zeros inside $C$. Applying the Argument Principle to $1 + G_0(s)H(s)$ along the right-half-plane Bromwich contour gives the **Nyquist stability criterion** for closed-loop power-feedback reactors ([[拉普拉斯变换与反应堆传递函数|Reactor Transfer Function]])."
+    },
+    "共形映射": {
+      "titleEn": "Conformal Mapping & Boundary Preservation",
+      "shortEn": "Conformal Map",
+      "markdownEn": "# Conformal Mapping & Boundary Preservation\n\n## Geometric Principle\nAn analytic function $w = f(z)$ with $f'(z_0) \\ne 0$ preserves both angles and local orientations between intersecting curves. Crucially, **harmonicity is conformally invariant**: if $\\nabla_{u,v}^2 \\Phi = 0$ in the $w$-plane, then $\\Phi(u(x,y), v(x,y))$ satisfies $\\nabla_{x,y}^2 \\Phi = 0$ in the $z$-plane.\n\n## Engineering Strategy\nMap an awkward 2D physical domain (e.g., an eccentric fuel-clad annulus) conformally onto a concentric annulus or half-plane, solve Laplace's equation trivially there, and pull back the solution ([[复变共形映射与堆芯导热边值|Core Conduction BVP]])."
+    },
+    "分式线性变换": {
+      "titleEn": "Möbius (Fractional Linear) Transformations",
+      "shortEn": "Möbius Transform",
+      "markdownEn": "# Möbius (Fractional Linear) Transformations\n\n## Group Structure & Circle Preservation\n$$w = T(z) = \\frac{az + b}{cz + d}, \\qquad ad - bc \\ne 0.$$\nMöbius maps form the automorphism group $\\operatorname{PGL}(2, \\mathbb{C})$ of the Riemann sphere and satisfy three decisive invariants:\n1. **Generalized circles** (circles and straight lines) map to generalized circles.\n2. **Cross-ratio invariance** uniquely determines $T$ from any three point pairs $(z_1, z_2, z_3) \\mapsto (w_1, w_2, w_3)$.\n3. **Symmetric points** with respect to a circle map to symmetric points — enabling exact concentric mapping of eccentric fuel-pellet gaps ([[复变共形映射与堆芯导热边值|Core Conduction BVP]])."
+    },
+    "初等映射与边值问题": {
+      "titleEn": "Elementary Maps & 2D Boundary Value Problems",
+      "shortEn": "BVP & Maps",
+      "markdownEn": "# Elementary Maps & 2D Boundary Value Problems\n\n## Standard Conformal Dictionary\n- **Power map** $w = z^\\alpha$: opens/closes wedges of angle $\\pi/\\alpha$ into the upper half-plane.\n- **Exponential / Logarithm** $w = e^z$: unwraps horizontal strips into sectors or annuli.\n- **Joukowsky map** $w = \\frac{1}{2}(z + 1/z)$: maps the exterior of the unit disk to the slit plane $\\mathbb{C} \\setminus [-1, 1]$ (aerodynamic & hydrodynamic flow around plates/cylinders).\n\nTogether with Dirichlet/Neumann boundary preservation, elementary maps turn complex 2D steady potential/temperature problems into algebraic formulas."
+    },
+    "傅里叶级数与傅里叶积分": {
+      "titleEn": "Fourier Series & Fourier Integral",
+      "shortEn": "Fourier Series",
+      "markdownEn": "# Fourier Series & Fourier Integral\n\n## Orthogonal Basis Decomposition\nOn $[-L, L]$, the complex exponentials $\\{e^{in\\pi x/L}\\}_{n\\in\\mathbb{Z}}$ form an orthogonal eigenbasis of $-d^2/dx^2$:\n$$f(x) = \\sum_{n=-\\infty}^{\\infty} c_n e^{i\\frac{n\\pi}{L}x}, \\qquad c_n = \\frac{1}{2L}\\int_{-L}^{L} f(x)e^{-i\\frac{n\\pi}{L}x}\\,dx.$$\nSending the period $L \\to \\infty$ turns discrete harmonics $\\omega_n = n\\pi/L$ into a continuous frequency spectrum $\\omega \\in \\mathbb{R}$, yielding the Fourier integral and connecting directly to [[斯特姆-刘维尔本征值问题|Sturm-Liouville Theory]]."
+    },
+    "傅里叶变换及其性质": {
+      "titleEn": "Fourier Transform & Operational Properties",
+      "shortEn": "Fourier Transform",
+      "markdownEn": "# Fourier Transform & Operational Properties\n\n## Transform Pair & Diagonalization of Differentiation\n$$\\widehat{f}(\\omega) = \\int_{-\\infty}^{\\infty} f(x)e^{-i\\omega x}\\,dx, \\qquad f(x) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} \\widehat{f}(\\omega)e^{i\\omega x}\\,d\\omega.$$\n\n## Key Identities\n- **Differentiation**: $\\mathcal{F}[f^{(n)}] = (i\\omega)^n \\widehat{f}(\\omega)$ — converts differential operators into algebraic multipliers.\n- **Parseval / Plancherel**: $\\int |f(x)|^2\\,dx = \\frac{1}{2\\pi}\\int |\\widehat{f}(\\omega)|^2\\,d\\omega$ (energy conservation).\n- **Gaussian invariance**: $\\mathcal{F}[e^{-ax^2}] = \\sqrt{\\pi/a}\\,e^{-\\omega^2/(4a)}$, yielding the exact Gaussian slowing-down kernel in [[傅里叶变换与中子慢化年龄理论|Fermi Age Theory]]."
+    },
+    "δ函数与卷积": {
+      "titleEn": "Dirac Delta Distribution & Convolution",
+      "shortEn": "Delta & Convolution",
+      "markdownEn": "# Dirac Delta Distribution & Convolution\n\n## Sifting Property & Spectral Identity\nThe Dirac delta distribution $\\delta(x - x_0)$ represents a localized unit point source:\n$$\\int_{-\\infty}^{\\infty} f(x)\\,\\delta(x - x_0)\\,dx = f(x_0), \\qquad \\delta(x) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} e^{i\\omega x}\\,d\\omega.$$\n\n## Convolution Theorem\n$$(f * g)(x) = \\int_{-\\infty}^{\\infty} f(\\tau)g(x - \\tau)\\,d\\tau \\quad\\Longleftrightarrow\\quad \\mathcal{F}[f * g] = \\widehat{f}(\\omega)\\,\\widehat{g}(\\omega).$$\nAny linear shift-invariant PDE response $u = G * S$ reduces to multiplication in Fourier space ([[格林函数与点源扩散核|Diffusion Green's Function]])."
+    },
+    "离散傅里叶变换与采样定理": {
+      "titleEn": "Discrete Fourier Transform & Nyquist-Shannon Sampling",
+      "shortEn": "DFT & Sampling",
+      "markdownEn": "# Discrete Fourier Transform & Nyquist-Shannon Sampling\n\n## Sampling & Aliasing\nSampling a band-limited signal ($|\\omega| \\le \\omega_{\\max}$) at period $\\Delta t$ replicates its spectrum every $\\omega_s = 2\\pi/\\Delta t$. Exact reconstruction holds without aliasing iff the **Nyquist criterion** $\\omega_s > 2\\omega_{\\max}$ is satisfied.\n\n## Discrete Fourier Transform (DFT)\n$$X_k = \\sum_{n=0}^{N-1} x_n e^{-i\\frac{2\\pi}{N}kn}, \\qquad x_n = \\frac{1}{N}\\sum_{k=0}^{N-1} X_k e^{i\\frac{2\\pi}{N}kn},$$\nwhich is a unitary matrix transformation $F/\\sqrt{N}$ diagonalizing circulant convolution operators ([[复数矩阵与快速傅里叶变换|FFT]])."
+    },
+    "复数矩阵与快速傅里叶变换": {
+      "titleEn": "Unitary Complex Matrices & Fast Fourier Transform",
+      "shortEn": "Unitary & FFT",
+      "markdownEn": "# Unitary Complex Matrices & Fast Fourier Transform\n\n## Cooley-Tukey Radix-2 Factorization\nDirect DFT evaluation costs $\\mathcal{O}(N^2)$. Splitting even and odd indices exploits the symmetry of roots of unity $\\omega_N = e^{-2\\pi i/N}$:\n$$X_k = E_k + \\omega_N^k O_k, \\qquad X_{k+N/2} = E_k - \\omega_N^k O_k,$$\nreducing complexity to $\\mathcal{O}(N\\log_2 N)$ while preserving exact unitarity ($\\|Fx\\|_2 = \\sqrt{N}\\|x\\|_2$, verified in `tests/test_math.py`)."
+    },
+    "拉普拉斯变换": {
+      "titleEn": "One-Sided Laplace Transform",
+      "shortEn": "Laplace Transform",
+      "markdownEn": "# One-Sided Laplace Transform\n\n## Complex-Frequency Generalization of Fourier\nMultiplying a causal function $f(t)$ ($t \\ge 0$) by an exponential damping factor $e^{-\\sigma t}$ extends Fourier analysis to exponentially growing signals:\n$$F(s) = \\mathcal{L}[f](s) = \\int_0^{\\infty} f(t)\\,e^{-st}\\,dt, \\qquad s = \\sigma + i\\omega,\\quad \\operatorname{Re}(s) > \\sigma_0.$$\nThe abscissa of convergence $\\sigma_0$ separates the analytic half-plane from the singularities (poles) encoding all natural modes of a dynamical system."
+    },
+    "拉普拉斯变换的性质": {
+      "titleEn": "Operational Properties of the Laplace Transform",
+      "shortEn": "Laplace Properties",
+      "markdownEn": "# Operational Properties of the Laplace Transform\n\n## Core Algebraic Dictionary\n- **Differentiation** (embeds initial conditions automatically): $\\mathcal{L}[f'(t)] = sF(s) - f(0^-)$, $\\mathcal{L}[f''(t)] = s^2 F(s) - sf(0^-) - f'(0^-)$.\n- **Time shift**: $\\mathcal{L}[f(t-a)u(t-a)] = e^{-as}F(s)$.\n- **Convolution**: $\\mathcal{L}[f * g] = F(s)G(s)$.\n- **Initial & Final Value Theorems**: $f(0^+) = \\lim_{s\\to\\infty} sF(s)$ and $f(\\infty) = \\lim_{s\\to 0} sF(s)$ (provided all poles of $sF(s)$ lie strictly in the LHP)."
+    },
+    "拉普拉斯逆变换": {
+      "titleEn": "Inverse Laplace Transform & Bromwich Integral",
+      "shortEn": "Inverse Laplace",
+      "markdownEn": "# Inverse Laplace Transform & Bromwich Integral\n\n## Mellin-Bromwich Formula\nIntegrating along a vertical line $\\operatorname{Re}(s) = \\gamma > \\sigma_0$ to the right of all singularities:\n$$f(t) = \\frac{1}{2\\pi i}\\int_{\\gamma - i\\infty}^{\\gamma + i\\infty} F(s)\\,e^{st}\\,ds = \\sum_{k} \\operatorname{Res}\\!\\left[F(s)e^{st}, s_k\\right] \\quad (t > 0).$$\n\n> [!essence] Essence\n> Closing the Bromwich contour into the left half-plane turns **every pole $s_k = \\sigma_k + i\\omega_k$** directly into a physical time mode $e^{\\sigma_k t} e^{i\\omega_k t}$ — linking [[留数与留数定理|Residue Calculus]] straight to reactor kinetics."
+    },
+    "拉普拉斯变换解微分方程": {
+      "titleEn": "Solving Linear ODEs & Transfer Functions via Laplace",
+      "shortEn": "Laplace ODEs",
+      "markdownEn": "# Solving Linear ODEs & Transfer Functions via Laplace\n\n## Transfer Function & Pole-Response Geometry\nTransforming a linear constant-coefficient ODE yields $Y(s) = H(s)U(s) + \\text{IC}(s)$. The poles of $H(s)$ in the complex $s$-plane completely determine system stability:\n- **Left half-plane** ($\\operatorname{Re}(s) < 0$): exponentially decaying, stable.\n- **Imaginary axis** ($\\operatorname{Re}(s) = 0$): undamped oscillation / critical integrator.\n- **Right half-plane** ($\\operatorname{Re}(s) > 0$): exponential divergence (supercritical runaway).\n\nDirect bridge to [[拉普拉斯变换与反应堆传递函数|Reactor Transfer Function G₀(s)]] and the interactive **Laplace s-Plane** lab."
+    },
+    "主线01 解析性的四重刻画": {
+      "titleEn": "Thread 01 · Four Equivalent Characterizations of Analyticity",
+      "shortEn": "Thread 01: Analytic",
+      "markdownEn": "# Thread 01 · Four Equivalent Characterizations of Analyticity\n\nOn an open domain $D \\subset \\mathbb{C}$, four seemingly unrelated properties turn out to be strictly equivalent:\n1. **Differential (Local)**: $f'(z)$ exists on $D$ $\\iff$ real differentiable + [[柯西-黎曼方程与调和函数|Cauchy-Riemann equations]].\n2. **Integral (Homotopy)**: $\\oint_C f(z)\\,dz = 0$ for every contractible loop (Morera + [[柯西积分定理|Cauchy's Theorem]]).\n3. **Algebraic (Series)**: $f(z)$ admits a convergent local [[泰勒级数|Taylor series]] around every point.\n4. **Geometric (Conformal)**: where $f' \\ne 0$, $f$ is an orientation-preserving [[共形映射|conformal map]]."
+    },
+    "主线02 局部决定全局的刚性": {
+      "titleEn": "Thread 02 · Analytic Rigidity (Local Determines Global)",
+      "shortEn": "Thread 02: Rigidity",
+      "markdownEn": "# Thread 02 · Analytic Rigidity (Local Determines Global)\n\nUnlike smooth real functions ($C^\\infty$ bump functions can vanish on half the real line), analytic functions are extraordinarily rigid:\n- **Identity Theorem**: agreement on any set with an accumulation point in $D$ forces equality everywhere in $D$.\n- **Cauchy Integral Formula**: values on $\\partial D$ uniquely fix all interior values and derivatives.\n- **Residue Theorem**: global contour integrals collapse entirely to local $c_{-1}$ coefficients at isolated singularities."
+    },
+    "主线03 调和性与均值": {
+      "titleEn": "Thread 03 · Harmonicity & the Mean-Value Property",
+      "shortEn": "Thread 03: Harmonic",
+      "markdownEn": "# Thread 03 · Harmonicity & the Mean-Value Property\n\nReal and imaginary parts of analytic functions are harmonic ($\\nabla^2 u = 0$), which implies the circular mean-value property:\n$$u(z_0) = \\frac{1}{2\\pi}\\int_0^{2\\pi} u(z_0 + re^{i\\theta})\\,d\\theta.$$\nHence steady-state diffusion/conduction fields without interior sources can never form interior peaks or troughs ([[最大模原理与代数基本定理|Maximum Principle]])."
+    },
+    "主线04 绕数与拓扑": {
+      "titleEn": "Thread 04 · Winding Number & Complex Topology",
+      "shortEn": "Thread 04: Topology",
+      "markdownEn": "# Thread 04 · Winding Number & Complex Topology\n\nThe integer winding number $n(C, z_0) = \\frac{1}{2\\pi i}\\oint_C \\frac{dz}{z - z_0}$ connects analysis to topology:\n- **Logarithm branch jump**: $+2\\pi i$ per counterclockwise loop.\n- **Residue Theorem**: weights each singularity by its winding number.\n- **Argument Principle & Nyquist Criterion**: counts unstable RHP closed-loop reactor poles by winding around $(-1, 0)$."
+    },
+    "主线05 升维与对角化": {
+      "titleEn": "Thread 05 · Lifting Dimension & Operator Diagonalization",
+      "shortEn": "Thread 05: Diagonalize",
+      "markdownEn": "# Thread 05 · Lifting Dimension & Operator Diagonalization\n\nEvery integral transform diagonalizes a differential operator on its natural eigenbasis:\n- **Fourier transform**: diagonalizes $d/dx$ on $\\mathbb{R}$ via $e^{i\\omega x}$.\n- **Laplace transform**: lifts real time $t \\ge 0$ into the complex $s$-plane, diagonalizing causal ODEs.\n- **Sturm-Liouville eigenbases** ($J_0$, $P_\\ell$, $Y_\\ell^m$): diagonalize the Laplacian $\\nabla^2$ in cylindrical and spherical reactor geometries."
+    },
+    "复习与错题": {
+      "titleEn": "Review Index & High-Frequency Pitfalls",
+      "shortEn": "Review & Pitfalls",
+      "markdownEn": "# Review Index & High-Frequency Pitfalls\n\n## Key Verification Checklist\n1. **Pole order before residues**: expand the Laurent principal part first; underestimating pole order $m$ yields a divergent limit, while treating a removable singularity as a pole gives spurious non-zero values.\n2. **Branch cut alignment**: verify that contour deformations never cross branch cuts of $\\operatorname{Ln} z$ or $z^\\alpha$.\n3. **Laplace Final Value Theorem**: never apply $\\lim_{s\\to 0} sF(s)$ before confirming all poles of $sF(s)$ satisfy $\\operatorname{Re}(s) < 0$.\n4. **Sturm-Liouville weight function**: always include the geometric Jacobian weight $r$ in cylindrical Bessel orthogonality $\\int_0^R r J_0(\\alpha_m r) J_0(\\alpha_n r)\\,dr = 0$."
+    },
+    "分离变量法与亥姆霍兹方程": {
+      "titleEn": "Separation of Variables & the Reactor Helmholtz Equation",
+      "shortEn": "Helmholtz Eq",
+      "markdownEn": "# Separation of Variables & the Reactor Helmholtz Equation\n\n## Physical Origin: One-Group Criticality\nSetting the steady-state one-group neutron diffusion balance $-D\\nabla^2\\phi + \\Sigma_a\\phi = \\frac{1}{k}\\nu\\Sigma_f\\phi$ gives the **Helmholtz eigenvalue equation**:\n$$\\nabla^2 \\phi(\\mathbf{r}) + B_g^2 \\phi(\\mathbf{r}) = 0, \\qquad B_m^2 = \\frac{\\nu\\Sigma_f - \\Sigma_a}{D} = B_g^2 \\quad (k_{\\text{eff}} = 1).$$\n\n## Canonical Geometric Bucklings $B_g^2$\n| Core Geometry | Fundamental Mode $\\phi(\\mathbf{r})$ | Geometric Buckling $B_g^2$ |\n| :--- | :--- | :--- |\n| Slab (thickness $\\tilde{a}$) | $\\cos(\\pi x / \\tilde{a})$ | $(\\pi / \\tilde{a})^2$ |\n| Sphere (radius $\\tilde{R}$) | $\\frac{\\sin(\\pi r/\\tilde{R})}{r}$ | $(\\pi / \\tilde{R})^2$ |\n| Finite Cylinder ($\\tilde{R}, \\tilde{H}$) | $J_0(x_{01} r / \\tilde{R})\\cos(\\pi z / \\tilde{H})$ | $(x_{01}/\\tilde{R})^2 + (\\pi/\\tilde{H})^2$ |\n\n> [!essence] Essence\n> Material buckling $B_m^2$ (nuclear cross sections) equals geometric buckling $B_g^2$ (lowest Laplacian eigenvalue) at criticality — directly feeding `reactor-physics-atlas`.\n\n## Dependencies\n- Prerequisites: [[柯西-黎曼方程与调和函数]] · Downstream: [[斯特姆-刘维尔本征值问题]], [[贝塞尔函数与柱形堆芯通量]], [[勒让德多项式与各向异性散射]]."
+    },
+    "斯特姆-刘维尔本征值问题": {
+      "titleEn": "Sturm-Liouville Eigenvalue Theory",
+      "shortEn": "Sturm-Liouville",
+      "markdownEn": "# Sturm-Liouville Eigenvalue Theory\n\n## Self-Adjoint Operator Form\nEvery separated radial, axial, or angular PDE in nuclear engineering takes the Sturm-Liouville form:\n$$\\frac{d}{dx}\\!\\left[p(x)\\frac{dy}{dx}\\right] + \\big[q(x) + \\lambda w(x)\\big]y = 0, \\qquad x \\in [a,b].$$\n\n## Spectral Guarantees\n1. All eigenvalues $\\lambda_0 < \\lambda_1 < \\lambda_2 < \\cdots \\to \\infty$ are **real**.\n2. Distinct eigenfunctions are orthogonal under weight $w(x)$: $\\int_a^b w(x) y_m(x) y_n(x)\\,dx = 0$ ($m \\ne n$).\n3. **Fundamental mode positivity**: the lowest eigenfunction $y_0(x)$ has **zero interior nodes** — guaranteeing that the physical steady-state neutron flux $\\phi_0(\\mathbf{r}) > 0$ everywhere inside the core.\n\n## Dependencies\n- Links: [[分离变量法与亥姆霍兹方程]], [[傅里叶级数与傅里叶积分]], [[贝塞尔函数与柱形堆芯通量]], [[勒让德多项式与各向异性散射]], [[球谐函数与输运角展开]]."
+    },
+    "贝塞尔函数与柱形堆芯通量": {
+      "titleEn": "Bessel Functions & Cylindrical Reactor Core Flux",
+      "shortEn": "Bessel Core Flux",
+      "markdownEn": "# Bessel Functions & Cylindrical Reactor Core Flux\n\n## Radial Helmholtz Equation in Cylindrical Cores\nSeparating $\\phi(r,z) = R(r)Z(z)$ in a PWR cylindrical core produces Bessel's equation of order $\\nu = 0$:\n$$r^2 R'' + r R' + (\\alpha^2 r^2 - \\nu^2)R = 0 \\quad\\Longrightarrow\\quad R(r) = A J_0(\\alpha r) + B Y_0(\\alpha r).$$\nRegularity at $r = 0$ eliminates $Y_0$, while extrapolated boundary $\\phi(\\tilde{R}) = 0$ fixes the first root $x_{01} = 2.4048255577$:\n$$\\phi(r) = \\phi_0\\,J_0\\!\\left(\\frac{2.404826\\,r}{\\tilde{R}}\\right), \\qquad F_r = \\frac{\\phi_{\\max}}{\\bar{\\phi}} = \\frac{x_{01}}{2 J_1(x_{01})} \\approx 2.3161.$$\nIn an exterior reflector, $-B_r^2$ yields modified Bessel functions $I_0(r/L)$ and $K_0(r/L)$.\n\n![Bessel Functions & Cylindrical Core Flux](./figures/03-bessel-cylindrical-core.svg)\n\n> [!essence] Essence\n> The bare-cylinder radial peaking factor $F_r = 2.3161$ and axial factor $F_z = \\pi/2 \\approx 1.5708$ (total $F_Q = 3.638$) set the thermal-hydraulic hot-channel peaking constraints in `pwr-thermohydraulics-sim`."
+    },
+    "勒让德多项式与各向异性散射": {
+      "titleEn": "Legendre Polynomials & Anisotropic Neutron Scattering",
+      "shortEn": "Legendre P_l(μ)",
+      "markdownEn": "# Legendre Polynomials & Anisotropic Neutron Scattering\n\n## Azimuthally Symmetric Angular Expansion\nNeutron elastic scattering depends on the cosine of the lab scattering angle $\\mu_0 = \\mathbf{\\Omega}' \\cdot \\mathbf{\\Omega} \\in [-1, 1]$. Expanding the differential scattering cross section in orthogonal Legendre polynomials $P_\\ell(\\mu)$:\n$$\\Sigma_s(\\mu_0) = \\sum_{\\ell=0}^{\\infty} \\frac{2\\ell + 1}{2}\\Sigma_{s\\ell} P_\\ell(\\mu_0), \\qquad \\int_{-1}^{1} P_m(\\mu) P_n(\\mu)\\,d\\mu = \\frac{2}{2n+1}\\delta_{mn}.$$\n\n## Transport Correction ($P_1$ Approximation)\nKeeping $\\ell = 0, 1$ directly introduces the mean scattering cosine $\\bar{\\mu}_0 = \\frac{2}{3A}$ and the **transport cross section**:\n$$\\Sigma_{\\text{tr}} = \\Sigma_t - \\bar{\\mu}_0 \\Sigma_s, \\qquad D = \\frac{1}{3\\Sigma_{\\text{tr}}}.$$\n\n![Legendre Polynomials & Anisotropic Scattering Lobes](./figures/04-legendre-scattering-lobes.svg)"
+    },
+    "球谐函数与输运角展开": {
+      "titleEn": "Spherical Harmonics & $P_N$ Transport Expansion",
+      "shortEn": "Spherical Harmonics",
+      "markdownEn": "# Spherical Harmonics & $P_N$ Transport Expansion\n\n## Complete Orthonormal Basis on $S^2$\nFor 3D neutron angular flux $\\psi(\\mathbf{r}, \\mathbf{\\Omega})$, the spherical harmonics $Y_\\ell^m(\\theta, \\varphi)$ satisfy $\\nabla_{\\Omega}^2 Y_\\ell^m = -\\ell(\\ell+1)Y_\\ell^m$ and the **Addition Theorem**:\n$$P_\\ell(\\mathbf{\\Omega}' \\cdot \\mathbf{\\Omega}) = \\frac{4\\pi}{2\\ell+1}\\sum_{m=-\\ell}^{\\ell} Y_\\ell^m(\\mathbf{\\Omega})\\,Y_\\ell^{m*}(\\mathbf{\\Omega}').$$\nThis factorizes the Boltzmann scattering integral into uncoupled angular moments $\\phi_{\\ell m}(\\mathbf{r})$, turning the integro-differential transport equation into the coupled $P_N$ PDE system (where $P_1$ reduces to Fick's law and diffusion theory)."
+    },
+    "格林函数与点源扩散核": {
+      "titleEn": "Green's Functions & the Point-Source Diffusion Kernel",
+      "shortEn": "Diffusion Green's",
+      "markdownEn": "# Green's Functions & the Point-Source Diffusion Kernel\n\n## Fourier Inversion via Residue Calculus\nSolving $-D\\nabla^2 G(\\mathbf{r}) + \\Sigma_a G(\\mathbf{r}) = \\delta^{(3)}(\\mathbf{r})$ in an infinite medium ($L^2 = D/\\Sigma_a$) via 3D Fourier transform gives $\\widehat{G}(k) = \\frac{1}{D(k^2 + 1/L^2)}$. Inverting by [[留数在实积分中的应用|contour integration]] around the upper-half-plane pole $k = +i/L$ yields the exact **Yukawa diffusion kernel**:\n$$G(r) = \\frac{1}{2\\pi^2 r D}\\int_0^{\\infty} \\frac{k\\sin(kr)}{k^2 + L^{-2}}\\,dk = \\frac{e^{-r/L}}{4\\pi D r}.$$\n\n> [!essence] Essence\n> The exponential factor $e^{-r/L}$ comes directly from the residue at $k = i/L$, linking [[留数与留数定理|Residue Calculus]] to both neutron diffusion length $L$ and gamma buildup point-kernel shielding in `radiation-shielding-kit`."
+    },
+    "拉普拉斯变换与反应堆传递函数": {
+      "titleEn": "Laplace Transform & Zero-Power Reactor Transfer Function",
+      "shortEn": "Reactor G₀(s)",
+      "markdownEn": "# Laplace Transform & Zero-Power Reactor Transfer Function\n\n## Linearized Point Kinetics in the $s$-Plane\nLinearizing the 6-group delayed-neutron point kinetics equations around steady power $n_0$ and taking the one-sided [[拉普拉斯变换|Laplace transform]] eliminates all 6 precursor concentrations algebraically, yielding the **Zero-Power Reactor Transfer Function**:\n$$G_0(s) \\equiv \\frac{\\delta\\widetilde{n}(s)/n_0}{\\widetilde{\\rho}(s)} = \\frac{1}{s\\left(\\Lambda + \\displaystyle\\sum_{i=1}^{6}\\frac{\\beta_i}{s + \\lambda_i}\\right)}.$$\n\n## Poles = Seven Real Roots of the Inhour Equation\nFor step reactivity $\\rho_0$, the closed-loop denominator yields the **Inhour equation**:\n$$\\rho_0 = s\\Lambda + \\sum_{i=1}^{6}\\frac{s\\beta_i}{s + \\lambda_i}.$$\n- Always has **7 distinct real roots** $s_0 > -\\lambda_1 > s_1 > \\cdots > -\\lambda_6 > s_6$.\n- For $0 < \\rho_0 < \\beta$ (delayed supercritical), the unique positive root $s_0 > 0$ stays slow and controllable; at $\\rho_0 \\ge \\beta$ (prompt critical), $s_0 \\approx (\\rho_0-\\beta)/\\Lambda$ explodes on millisecond scales.\n- For SCRAM ($\\rho_0 < 0$), all 7 poles lie in the LHP, bounded asymptotically by the longest-lived precursor ($\\lambda_1 \\approx 0.0124\\text{ s}^{-1}$, asymptotic period $\\approx -80.6\\text{ s}$).\n\n## Closed-Loop Feedback & Nyquist Stability\nWith thermal/Doppler power feedback $H(s)$, $G_{\\text{cl}}(s) = G_0(s)/[1 + G_0(s)H(s)]$. By [[辐角原理与鲁歇定理|the Argument Principle]], encircling $(-1, 0)$ in the Nyquist plot detects RHP instability poles directly.\n\n![Zero-Power Reactor Transfer Function & s-Plane Poles](./figures/05-reactor-transfer-bode-nyquist.svg)"
+    },
+    "傅里叶变换与中子慢化年龄理论": {
+      "titleEn": "Fourier Transform & Fermi Age Slowing-Down Theory",
+      "shortEn": "Fermi Age Theory",
+      "markdownEn": "# Fourier Transform & Fermi Age Slowing-Down Theory\n\n## Heat-Equation Analogy in Lethargy Space\nDefining neutron age $\\tau(u) = \\int_0^u \\frac{D(u')}{\\xi \\Sigma_s(u')}\\,du'$ transforms continuous elastic slowing-down into a diffusion-like parabolic PDE for the slowing-down density $q(\\mathbf{r}, \\tau)$:\n$$\\frac{\\partial q}{\\partial \\tau} = \\nabla^2 q, \\qquad q(\\mathbf{r}, 0) = S_0\\,\\delta^{(3)}(\\mathbf{r}).$$\nApplying the 3D [[傅里叶变换及其性质|Fourier transform]] gives $\\widehat{q}(\\mathbf{k}, \\tau) = S_0 e^{-k^2 \\tau}$, whose inverse is the exact **Gaussian slowing-down kernel**:\n$$q(r, \\tau) = \\frac{S_0}{(4\\pi\\tau)^{3/2}} \\exp\\!\\left(-\\frac{r^2}{4\\tau}\\right), \\qquad \\langle r^2 \\rangle = 6\\tau, \\qquad P_{\\text{NL}, f} = e^{-B_g^2 \\tau_{\\text{th}}}.$$"
+    },
+    "矩阵指数与贝特曼衰变链": {
+      "titleEn": "Matrix Exponential & Bateman Nuclide Decay Chains",
+      "shortEn": "Bateman e^(At)",
+      "markdownEn": "# Matrix Exponential & Bateman Nuclide Decay Chains\n\n## Stiff Linear System for Burnup & Poisoning\nNuclide transmutation and decay chains ($^{135}\\text{I} \\to {^{135}\\text{Xe}}$, actinide depletion $^{238}\\text{U} \\to {^{239}\\text{Pu}}$) obey:\n$$\\frac{d\\mathbf{N}}{dt} = \\mathbf{A}\\mathbf{N}(t) \\quad\\Longrightarrow\\quad \\mathbf{N}(t) = e^{\\mathbf{A}t}\\mathbf{N}(0) = \\mathcal{L}^{-1}\\!\\left[(s\\mathbf{I} - \\mathbf{A})^{-1}\\right]\\mathbf{N}(0).$$\n\n## Complex-Analysis Connection\nBy Cauchy's integral formula for matrices (and Chebyshev Rational Approximation Method, CRAM, used in modern burnup codes like Serpent/OpenMC), $e^{\\mathbf{A}t} = \\frac{1}{2\\pi i}\\oint_\\Gamma e^{zt}(z\\mathbf{I} - \\mathbf{A})^{-1}\\,dz$ evaluates stiff decay matrices across 15+ orders of magnitude in half-lives — directly used in `reactor-physics-atlas` and `reactor-multiphysics-control`."
+    },
+    "复变共形映射与堆芯导热边值": {
+      "titleEn": "Conformal Mapping & Eccentric Fuel-Pin Gap Conduction",
+      "shortEn": "Conformal Gap BVP",
+      "markdownEn": "# Conformal Mapping & Eccentric Fuel-Pin Gap Conduction\n\n## Exact Analytical Solution for Eccentric Pellet-Clad Gap\nWhen a $\\text{UO}_2$ fuel pellet shifts eccentrically by offset $e$ inside a Zircaloy cladding tube (radii $R_1 < R_2$), solving $\\nabla^2 T = 0$ in polar coordinates is non-separable. A [[分式线性变换|Möbius transformation]]\n$$w = \\frac{z - a}{a z - 1}$$\nmaps the eccentric annulus conformally onto a **concentric annulus** $1 < |w| < \\rho$, yielding the exact closed-form thermal conductance per unit length:\n$$q' = \\frac{2\\pi k_{\\text{gap}}(T_1 - T_2)}{\\operatorname{arccosh}\\!\\left(\\dfrac{R_1^2 + R_2^2 - e^2}{2 R_1 R_2}\\right)}.$$\nAs $e \\to 0$, $\\operatorname{arccosh}\\!\\left(\\frac{R_1^2+R_2^2}{2R_1 R_2}\\right) = \\ln(R_2/R_1)$, recovering standard concentric radial conduction in `pwr-thermohydraulics-sim` (verified numerically in `tests/test_math.py`)."
+    }
+  }
+}
