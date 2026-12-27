@@ -1,4 +1,4 @@
-"""Generate crisp archival white-paper scientific SVG figures for Zephyr-zzf27/mathnote."""
+"""Generate crisp archival white-paper scientific SVG figures for Zephyr-zzf27/mathematical-physics-map."""
 import base64
 import io
 import math
@@ -101,7 +101,7 @@ def gen_01_domain_coloring():
   <text x="618" y="236" fill="#4B5563" font-family="Inter,sans-serif" font-size="11.5">N = 4 zeros, P = 2 poles</text>
   <text x="618" y="258" fill="#16181D" font-family="JetBrains Mono,Consolas,monospace" font-size="12.5" font-weight="700">Winding number = +2</text>
   <text x="618" y="346" fill="#71717A" font-family="JetBrains Mono,Consolas,monospace" font-size="10">Ref: Ahlfors, Ch. 4; Complex Ch. 5</text>
-  <text x="618" y="366" fill="#71717A" font-family="JetBrains Mono,Consolas,monospace" font-size="10">Zephyr-zzf27 / mathnote</text>
+  <text x="618" y="366" fill="#71717A" font-family="JetBrains Mono,Consolas,monospace" font-size="10">Zephyr-zzf27 / mathematical-physics-map</text>
 '''
     with open(os.path.join(OUT_DIR, "01-complex-domain-coloring.svg"), "w", encoding="utf-8") as f:
         f.write(svg_wrap(W, H, "Complex Domain Coloring Portrait", body))
@@ -346,7 +346,7 @@ def gen_06_dag_overview():
   <text x="40" y="34" fill="#16181D" font-family="Georgia,serif" font-size="17" font-weight="700">Figure 6 · Dependency Architecture: Complex Analysis to Nuclear PDEs (44 Nodes)</text>
   <text x="40" y="54" fill="#52525B" font-family="JetBrains Mono,Consolas,monospace" font-size="11">Tier 01 Foundation · 28 Complex Concepts + 6 Threads/Review + 10 Nuclear Physics Bridges (249 Directed Edges)</text>
   {''.join(blocks)}
-  <text x="40" y="368" fill="#71717A" font-family="JetBrains Mono,Consolas,monospace" font-size="10">Ref: 梁昆淼《数学物理方法》(4th Ed.) · Ahlfors · Arfken &amp; Weber · Zephyr-zzf27/mathnote</text>
+  <text x="40" y="368" fill="#71717A" font-family="JetBrains Mono,Consolas,monospace" font-size="10">Ref: 梁昆淼《数学物理方法》(4th Ed.) · Ahlfors · Arfken &amp; Weber · Zephyr-zzf27/mathematical-physics-map</text>
 '''
     with open(os.path.join(OUT_DIR, "06-knowledge-dag-overview.svg"), "w", encoding="utf-8") as f:
         f.write(svg_wrap(W, H, "Knowledge DAG Architecture Overview", body))
@@ -359,4 +359,4 @@ if __name__ == "__main__":
     gen_04_legendre_scattering()
     gen_05_reactor_transfer()
     gen_06_dag_overview()
-    print("MATHNOTE_ARCHIVAL_FIGURES_OK")
+    print("MATHPHYS_ARCHIVAL_FIGURES_OK")

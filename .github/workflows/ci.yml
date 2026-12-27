@@ -1,4 +1,4 @@
-name: Verify MathNote & Build Web Atlas
+name: Verify Mathematical Physics Map & Build Web Atlas
 
 on:
   push:

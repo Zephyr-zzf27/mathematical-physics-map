@@ -1,5 +1,5 @@
 (() => {
-  const DATA = window.MATHNOTE_DATA;
+  const DATA = window.MATHPHYS_DATA;
   const notesById = new Map(DATA.notes.map(n => [n.id, n]));
   const aliasMap = new Map();
   DATA.notes.forEach(n => {

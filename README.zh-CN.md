@@ -2,9 +2,9 @@
   <img src="assets/figures/06-knowledge-dag-overview.svg" alt="复变函数与核工程数理方法依赖图谱" width="100%" />
 </p>
 
-# `mathnote` — 复变函数与核工程数理方法
+# `mathematical-physics-map` — 复变函数与核工程数理方法
 
-[在线图谱 ↗](https://zephyr-zzf27.github.io/mathnote/) · [English](README.md) · [个人主页 ↗](https://zephyr-zzf27.github.io/)
+[在线图谱 ↗](https://zephyr-zzf27.github.io/mathematical-physics-map/) · [English](README.md) · [个人主页 ↗](https://zephyr-zzf27.github.io/)
 
 ## 主要参考书目
 

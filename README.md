@@ -2,9 +2,9 @@
   <img src="assets/figures/06-knowledge-dag-overview.svg" alt="Complex Analysis and Nuclear Mathematical Physics Dependency DAG" width="100%" />
 </p>
 
-# `mathnote` — Complex Analysis & Mathematical Methods of Nuclear Physics
+# `mathematical-physics-map` — Complex Analysis & Mathematical Methods of Nuclear Physics
 
-[Atlas ↗](https://zephyr-zzf27.github.io/mathnote/) · [简体中文](README.zh-CN.md) · [Homepage ↗](https://zephyr-zzf27.github.io/)
+[Atlas ↗](https://zephyr-zzf27.github.io/mathematical-physics-map/) · [简体中文](README.zh-CN.md) · [Homepage ↗](https://zephyr-zzf27.github.io/)
 
 ## Primary Sources
 

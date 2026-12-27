@@ -1,5 +1,5 @@
 /**
- * Build script for Zephyr-zzf27/mathnote interactive web atlas.
+ * Build script for Zephyr-zzf27/mathematical-physics-map interactive web atlas.
  * Compiles all authentic complex-analysis-map notes + math-physics-methods notes
  * into docs/data.js, parses [[wikilinks]] into a real prerequisite DAG,
  * copies figures and offline KaTeX/Marked vendor bundles into docs/.
@@ -212,8 +212,8 @@ const payload = {
 
 fs.writeFileSync(
   path.join(DOCS, 'data.js'),
-  `window.MATHNOTE_DATA = ${JSON.stringify(payload)};\n`,
+  `window.MATHPHYS_DATA = ${JSON.stringify(payload)};\n`,
   'utf8'
 );
 fs.writeFileSync(path.join(DOCS, '.nojekyll'), '', 'utf8');
-console.log('MATHNOTE_BUILD_OK', payload.stats);
+console.log('MATHPHYS_BUILD_OK', payload.stats);

@@ -1,4 +1,4 @@
-"""Numerical verification suite for Zephyr-zzf27/mathnote theorems and nuclear math bridges."""
+"""Numerical verification suite for Zephyr-zzf27/mathematical-physics-map theorems and nuclear math bridges."""
 import math
 import unittest
 import numpy as np
